@@ -1,0 +1,39 @@
+IMDb files read: 107  |  IMDb rows: 107000  |  TMDB rows: 10000
+
+TMDB: drop films without IMDb id                                 10000 ->    9929  (removed 71)
+TMDB: drop malformed IMDb ids                                     9929 ->    9929  (removed 0)
+TMDB: drop duplicated films (same TMDB or IMDb id)                9929 ->    9920  (removed 9)
+TMDB: drop films not released yet                                 9920 ->    9815  (removed 105)
+TMDB: drop films without votes / rating out of 0.5-10             9815 ->    9724  (removed 91)
+TMDB: drop films with fewer than 10 votes (unreliable)            9724 ->    9539  (removed 185)
+IMDb: drop duplicated ids                                       107000 ->  106999  (removed 1)
+IMDb: drop films without rating / rating out of 1-10            106999 ->   95379  (removed 11620)
+
+JOIN: keep only films present in BOTH datasets                    9539 ->    8411  (removed 1128)
+JOIN: drop films whose year differs >1 between sources            8411 ->    8397  (removed 14)
+
+FINAL DATASET: 8397 films x 52 columns
+
+Missing values per column (only columns with gaps):
+release_month                  18
+metascore                    1381
+top_rated_rank               2811
+main_genre_imdb                 1
+imdb_genres                     1
+tmdb_genres                     3
+tmdb_countries                 11
+imdb_languages                  6
+tmdb_runtime_minutes            2
+imdb_certificate              216
+budget_amount                2025
+budget_currency              2025
+gross_worldwide_amount        672
+gross_worldwide_currency      672
+gross_us_canada_amount       1878
+gross_us_canada_currency     1878
+tmdb_budget_usd              2844
+tmdb_revenue_usd             2717
+prestigious_award_name       6589
+prestigious_award_wins       6589
+imdb_production_companies       8
+tmdb_production_companies      84
